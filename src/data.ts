@@ -10,7 +10,7 @@ export const PROFILE = {
   github: 'https://github.com/Prerna-1416',
   linkedin: 'https://www.linkedin.com/in/prerna-pundir-b6ab8432a',
   email: '', // TODO: add your email, e.g. 'you@example.com' (shows a mail button when set)
-  photo: publicAsset('images/prerna.jpg', // drop your photo here (public/images/prerna.jpg)
+  photo: publicAsset('images/prerna.jpg'), // drop your photo here (public/images/prerna.jpg)
 }
 
 export const FILTERS = ['All work', 'AI & ML', 'FinTech', 'AgriTech', 'Product'] as const
@@ -52,7 +52,7 @@ export const PROJECTS: Project[] = [
     ],
     filters: ['AI & ML', 'AgriTech'],
     repo: 'https://github.com/Prerna-1416/sugarcane_AI',
-    image: publicAsset('images/caneguard.jpg',
+    image: publicAsset('images/caneguard.jpg'),
     imageAlt: 'CaneGuard AI landing page with a farmer, tractor and sugarcane field',
     imagePosition: '14% top',
     accent: '#3e7a52',
@@ -71,7 +71,7 @@ export const PROJECTS: Project[] = [
     ],
     filters: ['Product'],
     repo: 'https://github.com/Prerna-1416/spurti',
-    image: publicAsset('images/spurti.jpg',
+    image: publicAsset('images/spurti.jpg'),
     imageAlt: 'Spurti dashboard with weekly points, answering streak, badges and top helpers',
     accent: '#6d5bd0',
   },
@@ -90,7 +90,7 @@ export const PROJECTS: Project[] = [
     ],
     filters: ['AI & ML'],
     repo: 'https://github.com/Prerna-1416/suryakavach',
-    image: publicAsset('images/suryakavach.jpg',
+    image: publicAsset('images/suryakavach.jpg'),
     imageAlt: 'Suryakavach mission-operations console showing live solar telemetry',
     live: 'https://suryakavach.vercel.app/',
     accent: '#c07a38',
@@ -109,7 +109,7 @@ export const PROJECTS: Project[] = [
     ],
     filters: ['AI & ML', 'FinTech'],
     repo: 'https://github.com/Prerna-1416/Verifin_AI',
-    image: publicAsset('images/verifin.jpg',
+    image: publicAsset('images/verifin.jpg'),
     imageAlt: 'VeriFin AI landing page with a threat-scan result panel',
     accent: '#55729e',
   },
@@ -124,7 +124,7 @@ export const PROJECTS: Project[] = [
     features: ['RAG chatbot with pgvector', 'Auto-ticketing and churn prediction'],
     filters: ['AI & ML', 'FinTech'],
     repo: 'https://github.com/Prerna-1416/FlowZint-Ai-Support-Bot-',
-    image: publicAsset('images/flowzint.jpg',
+    image: publicAsset('images/flowzint.jpg'),
     imageAlt: 'FlowZint AI customer-support dashboard',
     accent: '#8b5a78',
   },
@@ -139,7 +139,7 @@ export const PROJECTS: Project[] = [
     features: ['Crop and soil-care guidance', 'Designed to make farming easier'],
     filters: ['AgriTech', 'Product'],
     repo: 'https://github.com/Prerna-1416/Kisan-Saathi-Platform',
-    image: publicAsset('images/kisan-saathi.jpg',
+    image: publicAsset('images/kisan-saathi.jpg'),
     imageAlt: 'Kisan Saathi visual of a farmer using the platform in a field',
     accent: '#7d9440',
   },
@@ -154,7 +154,7 @@ export const PROJECTS: Project[] = [
     features: ['Speech-to-text and text-to-speech', 'Recipes, substitutes and nutrition'],
     filters: ['AI & ML', 'Product'],
     repo: 'https://github.com/Prerna-1416/KitchenGPT',
-    image: publicAsset('images/kitchengpt.jpg',
+    image: publicAsset('images/kitchengpt.jpg'),
     imageAlt: 'KitchenGPT landing page with an AI recipe generation hero',
     accent: '#4c7fd6',
   },
