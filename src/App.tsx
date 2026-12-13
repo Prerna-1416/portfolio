@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import gsap from 'gsap'
 import type { CSSProperties, MouseEvent } from 'react'
-import { FILTERS, MILESTONES, PROFILE, PROJECTS, SKILLS } from './data'
+import { FILTERS, MARQUEE_SKILLS, MILESTONES, PROFILE, PROJECTS, SKILLS } from './data'
 import type { Filter, Project } from './data'
 import {
   scrollToSection,
@@ -120,7 +120,7 @@ function Hero() {
           Scroll to explore
         </a>
       </div>
-      <div className="photo-wrap" ref={photoTilt} data-scroll data-scroll-speed="-1.5">
+      <div className="photo-wrap" ref={photoTilt}>
         <div className="ring" />
         <div className="ring r2" />
         <div className="photo-stamp" aria-hidden="true">
@@ -152,7 +152,7 @@ function Hero() {
         <span className="chip c2">⚡ Full-Stack</span>
         <span className="chip c3">🏆 3 Hackathons</span>
       </div>
-      <div className="big-name" data-scroll data-scroll-speed="2" aria-hidden="true">
+      <div className="big-name" aria-hidden="true">
         PRERNA
       </div>
     </section>
@@ -161,13 +161,13 @@ function Hero() {
 
 /* ── the existing strip — untouched ─────────────────────────── */
 function Marquee() {
-  const row = [...SKILLS, ...SKILLS]
+  const row = [...MARQUEE_SKILLS, ...MARQUEE_SKILLS]
   return (
     <div className="marquee" aria-hidden="true">
       <div className="track">
         {row.map((k, i) => (
           <span key={i}>
-            {k.name} <i>✦</i>
+            {k} <i>✦</i>
           </span>
         ))}
       </div>
@@ -740,7 +740,7 @@ export default function App() {
   useEffect(() => {
     if (!ready) return
     gsap.from('.hero-photo', { clipPath: 'inset(100% 0 0 0)', duration: 1.4, ease: 'power4.out' })
-    gsap.from('.big-name', { opacity: 0, y: 60, duration: 1.2, ease: 'power3.out' })
+    gsap.from('.big-name', { opacity: 0, duration: 1.2, ease: 'power3.out' })
   }, [ready])
 
   return (

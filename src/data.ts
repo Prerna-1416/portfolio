@@ -159,6 +159,20 @@ export const PROJECTS: Project[] = [
   },
 ]
 
+/** Short list shown in the scrolling strip under the hero. */
+export const MARQUEE_SKILLS = [
+  'Python',
+  'React',
+  'TypeScript',
+  'Next.js',
+  'Node.js',
+  'FastAPI',
+  'TensorFlow',
+  'OpenCV',
+  'Docker',
+  'Supabase',
+]
+
 export const SKILLS: { name: string; mono: string; note: string }[] = [
   { name: 'JavaScript', mono: 'JS', note: 'Front-end and Node.js work across Kisan Saathi, KitchenGPT and Spurti.' },
   { name: 'TypeScript', mono: 'TS', note: 'Typed code in Suryakavach and VeriFin AI.' },

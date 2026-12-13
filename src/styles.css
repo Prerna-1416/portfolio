@@ -2309,6 +2309,95 @@ h3 {
   }
 }
 
+/* ── persistent hero portrait (desktop) ────────────────────── */
+@keyframes auraPulse {
+  50% {
+    opacity: 0.6;
+    transform: scale(1.07);
+  }
+}
+
+@media (min-width: 960px) {
+  :root {
+    --rail: clamp(240px, 24vw, 360px);
+    --rail-edge: max(1.25rem, calc((100vw - 1360px) / 2 + 0.75rem));
+    --photo-w: min(calc(var(--rail) - 2.5rem), 280px);
+  }
+
+  /* reserve the right rail so the fixed portrait never covers content */
+  .shell {
+    padding-right: var(--rail);
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) var(--rail);
+    padding-right: var(--pad);
+  }
+
+  .hero-text {
+    max-width: 54rem;
+  }
+
+  .photo-wrap {
+    position: fixed;
+    left: auto;
+    right: var(--rail-edge);
+    top: 50%;
+    width: var(--photo-w);
+    margin: 0;
+    transform: translateY(-50%);
+    z-index: 20;
+  }
+
+  .photo-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -16% -14%;
+    z-index: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(177, 138, 70, 0.16), transparent 68%);
+    animation: auraPulse 7s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .ring {
+    inset: -5% -8%;
+  }
+
+  .ring.r2 {
+    inset: 4% -13%;
+  }
+
+  .photo-stamp {
+    top: -2%;
+    right: -4%;
+  }
+
+  .chip.c2 {
+    right: -2%;
+  }
+
+  /* the big wordmark stays pinned at the right, under the portrait */
+  .big-name {
+    position: fixed;
+    left: auto;
+    right: var(--rail-edge);
+    bottom: 1.75rem;
+    top: auto;
+    width: calc(var(--rail) - 0.5rem);
+    overflow: hidden;
+    text-align: center;
+    white-space: nowrap;
+    transform: none;
+    font-size: clamp(2.6rem, 4.6vw, 4.6rem);
+    line-height: 0.8;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(177, 138, 70, 0.42);
+    opacity: 1;
+    z-index: 2;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -2328,7 +2417,8 @@ h3 {
   .scroll-cue__line::after,
   .hero::before,
   .status-dot,
-  .photo-stamp {
+  .photo-stamp,
+  .photo-wrap::before {
     animation: none;
   }
 
