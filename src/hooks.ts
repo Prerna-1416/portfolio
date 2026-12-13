@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import LocomotiveScroll from 'locomotive-scroll'
 
@@ -93,6 +93,75 @@ export function useActiveSection(ids: string[]) {
   }, [ids])
 
   return active
+}
+
+/** Pointer-driven 3D tilt + light sweep for the hero portrait (fine pointers only). */
+export function usePhotoTilt<T extends HTMLElement>() {
+  const ref = useRef<T>(null)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    if (!fine || reducedMotion()) return
+    let frame = 0
+    const move = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect()
+      const x = (e.clientX - r.left) / r.width - 0.5
+      const y = (e.clientY - r.top) / r.height - 0.5
+      if (frame) cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        el.style.setProperty('--tilt-x', `${(-y * 6).toFixed(2)}deg`)
+        el.style.setProperty('--tilt-y', `${(x * 8).toFixed(2)}deg`)
+        el.style.setProperty('--glow-x', `${((x + 0.5) * 100).toFixed(1)}%`)
+        el.style.setProperty('--glow-y', `${((y + 0.5) * 100).toFixed(1)}%`)
+      })
+    }
+    const reset = () => {
+      if (frame) cancelAnimationFrame(frame)
+      el.style.removeProperty('--tilt-x')
+      el.style.removeProperty('--tilt-y')
+      el.style.setProperty('--glow-x', '50%')
+      el.style.setProperty('--glow-y', '30%')
+    }
+    el.addEventListener('pointermove', move)
+    el.addEventListener('pointerleave', reset)
+    return () => {
+      if (frame) cancelAnimationFrame(frame)
+      el.removeEventListener('pointermove', move)
+      el.removeEventListener('pointerleave', reset)
+    }
+  }, [])
+
+  return ref
+}
+
+/** Writes reading progress (0–1) to a `--progress` custom property. */
+export function useScrollProgress<T extends HTMLElement>() {
+  const ref = useRef<T>(null)
+
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
+      ref.current?.style.setProperty('--progress', p.toFixed(4))
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      if (frame) cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+
+  return ref
 }
 
 /** Dot + ring cursor and magnetic [data-magnetic] elements (fine pointers only). */

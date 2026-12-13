@@ -28,6 +28,8 @@ export type Project = {
   live?: string
   image?: string // real screenshot in /public/images; if empty project artwork is used
   imageAlt?: string
+  /** CSS object-position for the preview crop (defaults to top center). */
+  imagePosition?: string
   /** Project-specific generated cover used when there is no screenshot. */
   art?: 'leaf' | 'signal' | 'wave'
   accent: string
@@ -49,8 +51,10 @@ export const PROJECTS: Project[] = [
     ],
     filters: ['AI & ML', 'AgriTech'],
     repo: 'https://github.com/Prerna-1416/sugarcane_AI',
-    art: 'leaf',
-    accent: '#6f8a4e',
+    image: '/images/caneguard.jpg',
+    imageAlt: 'CaneGuard AI landing page with a farmer, tractor and sugarcane field',
+    imagePosition: '14% top',
+    accent: '#3e7a52',
   },
   {
     title: 'Spurti',
@@ -66,8 +70,9 @@ export const PROJECTS: Project[] = [
     ],
     filters: ['Product'],
     repo: 'https://github.com/Prerna-1416/spurti',
-    art: 'signal',
-    accent: '#b08a45',
+    image: '/images/spurti.jpg',
+    imageAlt: 'Spurti dashboard with weekly points, answering streak, badges and top helpers',
+    accent: '#6d5bd0',
   },
   {
     title: 'Suryakavach',
@@ -148,8 +153,9 @@ export const PROJECTS: Project[] = [
     features: ['Speech-to-text and text-to-speech', 'Recipes, substitutes and nutrition'],
     filters: ['AI & ML', 'Product'],
     repo: 'https://github.com/Prerna-1416/KitchenGPT',
-    art: 'wave',
-    accent: '#b06544',
+    image: '/images/kitchengpt.jpg',
+    imageAlt: 'KitchenGPT landing page with an AI recipe generation hero',
+    accent: '#4c7fd6',
   },
 ]
 

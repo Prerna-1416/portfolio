@@ -9,7 +9,9 @@ import {
   useActiveSection,
   useCursor,
   useLocomotive,
+  usePhotoTilt,
   useReveals,
+  useScrollProgress,
 } from './hooks'
 import Preloader from './components/Preloader'
 import Split from './components/Split'
@@ -76,6 +78,7 @@ function MenuIcon({ open }: { open: boolean }) {
 /* ── hero ───────────────────────────────────────────────────── */
 function Hero() {
   const [photoOk, setPhotoOk] = useState(true)
+  const photoTilt = usePhotoTilt<HTMLDivElement>()
   const go = (e: MouseEvent<HTMLAnchorElement>, hash: string) => {
     e.preventDefault()
     scrollToSection(hash)
@@ -89,7 +92,13 @@ function Hero() {
           {PROFILE.role}
         </p>
         <h1>
-          <Split text="Building" /> <span className="hand">Intelligent</span>
+          <Split text="Building" />{' '}
+          <span className="hand hero-hand">
+            Intelligent
+            <svg className="hand-stroke" viewBox="0 0 240 14" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M2 10C54 3 132 1.5 238 6.5" />
+            </svg>
+          </span>
           <br />
           <Split text="products for the real world." />
         </h1>
@@ -111,9 +120,20 @@ function Hero() {
           Scroll to explore
         </a>
       </div>
-      <div className="photo-wrap" data-scroll data-scroll-speed="-1.5">
+      <div className="photo-wrap" ref={photoTilt} data-scroll data-scroll-speed="-1.5">
         <div className="ring" />
         <div className="ring r2" />
+        <div className="photo-stamp" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <path id="stamp-path" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0" />
+            </defs>
+            <text>
+              <textPath href="#stamp-path">AI / ML ✦ FULL-STACK ✦ PRODUCT ✦</textPath>
+            </text>
+            <circle cx="60" cy="60" r="2.4" />
+          </svg>
+        </div>
         <div className="hero-photo">
           {photoOk ? (
             <img
@@ -286,6 +306,7 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
             alt={project.imageAlt ?? `${project.title} preview`}
             loading="lazy"
             decoding="async"
+            style={project.imagePosition ? { objectPosition: project.imagePosition } : undefined}
           />
         ) : (
           <ProjectArtwork project={project} />
@@ -591,6 +612,29 @@ function Logo({ onClick }: { onClick: (e: MouseEvent<HTMLAnchorElement>) => void
   )
 }
 
+/* ── always-on portrait tab ─────────────────────────────────── */
+function ProfileDock() {
+  return (
+    <a
+      className="profile-dock"
+      href="#top"
+      onClick={(e) => {
+        e.preventDefault()
+        scrollToSection('#top', 0)
+      }}
+      aria-label="Prerna — back to top"
+    >
+      <span className="profile-dock__photo">
+        <img src={PROFILE.photo} alt="Prerna" width={112} height={112} />
+        <i className="profile-dock__status" aria-hidden="true" />
+      </span>
+      <span className="profile-dock__tip" aria-hidden="true">
+        Prerna · Back to top
+      </span>
+    </a>
+  )
+}
+
 /* ── navigation ─────────────────────────────────────────────── */
 function Nav({ active }: { active: string }) {
   const [open, setOpen] = useState(false)
@@ -687,6 +731,7 @@ export default function App() {
   const [ready, setReady] = useState(false)
   const [selected, setSelected] = useState<Project | null>(null)
   const active = useActiveSection(SECTION_IDS)
+  const progress = useScrollProgress<HTMLSpanElement>()
   const done = useCallback(() => setReady(true), [])
   useLocomotive(ready)
   useReveals(ready)
@@ -709,7 +754,11 @@ export default function App() {
       </a>
       <div className="cursor-ring" />
       <div className="cursor-dot" />
+      <div className="scroll-progress" aria-hidden="true">
+        <span ref={progress} />
+      </div>
       <Nav active={active} />
+      <ProfileDock />
       <main>
         <Hero />
         <Marquee />

@@ -338,6 +338,11 @@ h3 {
   object-fit: cover;
   object-position: 50% 18%;
   display: block;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.logo:hover .logo-photo img {
+  transform: scale(1.08);
 }
 
 .logo-name {
@@ -547,6 +552,46 @@ h3 {
   background: var(--gold);
   box-shadow: 0 0 0 4px rgba(177, 138, 70, 0.14);
   flex: none;
+  animation: statusPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  50% {
+    box-shadow: 0 0 0 8px rgba(177, 138, 70, 0.04);
+  }
+}
+
+.hero-hand {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.06em;
+}
+
+.hand-stroke {
+  position: absolute;
+  left: 1%;
+  bottom: -0.1em;
+  width: 98%;
+  height: 0.3em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.hand-stroke path {
+  stroke-dasharray: 280;
+  stroke-dashoffset: 280;
+  animation: drawStroke 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.7s forwards;
+}
+
+@keyframes drawStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .hero .lede {
@@ -599,6 +644,7 @@ h3 {
   z-index: 2;
   justify-self: center;
   width: min(100%, 410px);
+  perspective: 1100px;
 }
 
 .hero-photo {
@@ -612,6 +658,29 @@ h3 {
   background: #e8dfcc;
   border: 1px solid rgba(255, 255, 255, 0.55);
   box-shadow: 0 45px 90px -45px rgba(85, 64, 20, 0.6);
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease;
+  will-change: transform;
+}
+
+.photo-wrap:hover .hero-photo {
+  box-shadow: 0 62px 105px -42px rgba(85, 64, 20, 0.72);
+}
+
+.hero-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(340px circle at var(--glow-x, 50%) var(--glow-y, 30%), rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 62%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.photo-wrap:hover .hero-photo::after {
+  opacity: 1;
 }
 
 .hero-photo img {
@@ -655,6 +724,14 @@ h3 {
   background: radial-gradient(circle, rgba(177, 138, 70, 0.2), transparent 66%);
   z-index: 0;
   pointer-events: none;
+  animation: heroDrift 20s ease-in-out infinite;
+}
+
+@keyframes heroDrift {
+  50% {
+    transform: translate3d(-4%, 3%, 0) scale(1.06);
+    opacity: 0.8;
+  }
 }
 
 /* hero portrait decoration */
@@ -681,6 +758,36 @@ h3 {
   }
 }
 
+.photo-stamp {
+  position: absolute;
+  z-index: 5;
+  top: -3%;
+  right: -11%;
+  width: min(27%, 108px);
+  aspect-ratio: 1;
+  color: var(--gold-deep);
+  animation: spin 30s linear infinite;
+  pointer-events: none;
+}
+
+.photo-stamp svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.photo-stamp text {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  fill: currentColor;
+  text-transform: uppercase;
+}
+
+.photo-stamp circle {
+  fill: currentColor;
+}
+
 .chip {
   position: absolute;
   z-index: 4;
@@ -696,6 +803,12 @@ h3 {
   box-shadow: 0 14px 34px -18px rgba(20, 18, 13, 0.4);
   animation: float 5s ease-in-out infinite;
   white-space: nowrap;
+  transition: translate 0.35s ease, box-shadow 0.35s ease;
+}
+
+.chip:hover {
+  translate: 0 -5px;
+  box-shadow: 0 20px 40px -16px rgba(20, 18, 13, 0.45);
 }
 
 .chip.c1 {
@@ -1028,7 +1141,27 @@ h3 {
 }
 
 .p-card:hover .p-card__preview > img {
-  transform: scale(1.045);
+  transform: scale(1.06);
+  filter: saturate(1.05) contrast(1.02);
+}
+
+.p-card__preview::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.22) 46%, transparent 60%);
+  transform: translateX(-130%);
+  transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.p-card:hover .p-card__preview::after {
+  transform: translateX(130%);
+}
+
+.p-card:hover .p-card__category {
+  background: var(--cream);
 }
 
 .p-card__shade {
@@ -1153,6 +1286,11 @@ h3 {
   font-size: clamp(1.4rem, 2vw, 1.7rem);
   line-height: 1.1;
   margin-bottom: 0.55rem;
+  transition: color 0.3s ease;
+}
+
+.p-card:hover .p-card__body h3 {
+  color: var(--gold-deep);
 }
 
 .p-card__desc {
@@ -1218,6 +1356,14 @@ h3 {
 .p-card__links a:hover,
 .p-card__more:hover {
   color: var(--gold-deep);
+}
+
+.p-card__links a .icon {
+  transition: transform 0.3s ease;
+}
+
+.p-card__links a:hover .icon {
+  transform: translate(2px, -2px);
 }
 
 .p-card__more {
@@ -1665,6 +1811,112 @@ h3 {
   letter-spacing: 0.03em;
 }
 
+/* ── reading progress ──────────────────────────────────────── */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 95;
+  pointer-events: none;
+  background: rgba(20, 18, 13, 0.06);
+}
+
+.scroll-progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: scaleX(var(--progress, 0));
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-deep));
+}
+
+/* ── always-on portrait tab ─────────────────────────────────── */
+.profile-dock {
+  position: fixed;
+  left: 0.3rem;
+  bottom: clamp(0.9rem, 2.2vw, 1.5rem);
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem;
+  border-radius: 999px;
+  background: rgba(251, 247, 239, 0.9);
+  border: 1px solid rgba(20, 18, 13, 0.12);
+  box-shadow: 0 22px 45px -26px rgba(20, 18, 13, 0.6);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease, background 0.4s ease;
+}
+
+.profile-dock:hover,
+.profile-dock:focus-visible {
+  transform: translateY(-3px);
+  background: rgba(251, 247, 239, 0.98);
+  box-shadow: 0 28px 50px -24px rgba(20, 18, 13, 0.62);
+}
+
+.profile-dock__photo {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #e8dfcc;
+  box-shadow: 0 0 0 1px rgba(20, 18, 13, 0.16), 0 0 0 4px rgba(177, 138, 70, 0.16);
+}
+
+.profile-dock__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.profile-dock:hover .profile-dock__photo img {
+  transform: scale(1.07);
+}
+
+.profile-dock__status {
+  position: absolute;
+  right: 2px;
+  bottom: 3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #6f8a4e;
+  border: 2px solid #fbf7ef;
+  box-shadow: 0 0 0 3px rgba(111, 138, 78, 0.18);
+}
+
+.profile-dock__tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.55rem);
+  transform: translate(-50%, 4px);
+  padding: 0.36rem 0.68rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.profile-dock:hover .profile-dock__tip,
+.profile-dock:focus-visible .profile-dock__tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
 /* ── cursor + preloader ────────────────────────────────────── */
 .cursor-dot,
 .cursor-ring {
@@ -1812,6 +2064,10 @@ h3 {
     margin-inline: auto;
   }
 
+  .photo-stamp {
+    right: 2%;
+  }
+
   .ring {
     inset: -8% -16%;
   }
@@ -1911,6 +2167,21 @@ h3 {
   .logo-photo {
     width: 30px;
     height: 30px;
+  }
+
+  .profile-dock {
+    left: 0.3rem;
+    bottom: 0.8rem;
+    padding: 0.24rem;
+  }
+
+  .profile-dock__photo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .profile-dock__tip {
+    display: none;
   }
 
   .nav-toggle {
@@ -2054,7 +2325,19 @@ h3 {
 
   .ring,
   .chip,
-  .scroll-cue__line::after {
+  .scroll-cue__line::after,
+  .hero::before,
+  .status-dot,
+  .photo-stamp {
     animation: none;
+  }
+
+  .hand-stroke path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .hero-photo {
+    transform: none;
   }
 }
