@@ -647,6 +647,24 @@ h3 {
   perspective: 1100px;
 }
 
+.photo-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -16% -14%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(177, 138, 70, 0.16), transparent 68%);
+  animation: auraPulse 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes auraPulse {
+  50% {
+    opacity: 0.6;
+    transform: scale(1.07);
+  }
+}
+
 .hero-photo {
   position: relative;
   z-index: 2;
@@ -701,17 +719,32 @@ h3 {
 
 .big-name {
   position: absolute;
-  left: var(--pad);
-  bottom: 2vh;
-  font-size: clamp(5rem, 20vw, 19rem);
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: clamp(6rem, 30vw, 34rem);
   font-weight: 800;
   letter-spacing: -0.05em;
   line-height: 0.8;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(20, 18, 13, 0.14);
+  -webkit-text-stroke: 1.5px rgba(177, 138, 70, 0.2);
   pointer-events: none;
   z-index: 0;
   user-select: none;
+  white-space: nowrap;
+  animation: nameDrift 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes nameDrift {
+  0% {
+    transform: translate3d(-2.5%, 2%, 0) rotate(-1.4deg) scale(1);
+    -webkit-text-stroke-color: rgba(177, 138, 70, 0.14);
+  }
+  100% {
+    transform: translate3d(2.5%, -1%, 0) rotate(1.4deg) scale(1.04);
+    -webkit-text-stroke-color: rgba(177, 138, 70, 0.34);
+  }
 }
 
 .hero::before {
@@ -1832,91 +1865,6 @@ h3 {
   background: linear-gradient(90deg, var(--gold), var(--gold-deep));
 }
 
-/* ── always-on portrait tab ─────────────────────────────────── */
-.profile-dock {
-  position: fixed;
-  left: 0.3rem;
-  bottom: clamp(0.9rem, 2.2vw, 1.5rem);
-  z-index: 80;
-  display: inline-flex;
-  align-items: center;
-  padding: 0.28rem;
-  border-radius: 999px;
-  background: rgba(251, 247, 239, 0.9);
-  border: 1px solid rgba(20, 18, 13, 0.12);
-  box-shadow: 0 22px 45px -26px rgba(20, 18, 13, 0.6);
-  backdrop-filter: blur(16px) saturate(1.3);
-  -webkit-backdrop-filter: blur(16px) saturate(1.3);
-  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease, background 0.4s ease;
-}
-
-.profile-dock:hover,
-.profile-dock:focus-visible {
-  transform: translateY(-3px);
-  background: rgba(251, 247, 239, 0.98);
-  box-shadow: 0 28px 50px -24px rgba(20, 18, 13, 0.62);
-}
-
-.profile-dock__photo {
-  position: relative;
-  width: 52px;
-  height: 52px;
-  flex: none;
-  border-radius: 50%;
-  overflow: hidden;
-  background: #e8dfcc;
-  box-shadow: 0 0 0 1px rgba(20, 18, 13, 0.16), 0 0 0 4px rgba(177, 138, 70, 0.16);
-}
-
-.profile-dock__photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 18%;
-  display: block;
-  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.profile-dock:hover .profile-dock__photo img {
-  transform: scale(1.07);
-}
-
-.profile-dock__status {
-  position: absolute;
-  right: 2px;
-  bottom: 3px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #6f8a4e;
-  border: 2px solid #fbf7ef;
-  box-shadow: 0 0 0 3px rgba(111, 138, 78, 0.18);
-}
-
-.profile-dock__tip {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 0.55rem);
-  transform: translate(-50%, 4px);
-  padding: 0.36rem 0.68rem;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--cream);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.28s ease, transform 0.28s ease;
-}
-
-.profile-dock:hover .profile-dock__tip,
-.profile-dock:focus-visible .profile-dock__tip {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-
 /* ── cursor + preloader ────────────────────────────────────── */
 .cursor-dot,
 .cursor-ring {
@@ -2072,12 +2020,6 @@ h3 {
     inset: -8% -16%;
   }
 
-  .big-name {
-    font-size: clamp(4.5rem, 20vw, 12rem);
-    bottom: 0.5rem;
-    opacity: 0.75;
-  }
-
   .scroll-cue {
     display: none;
   }
@@ -2169,21 +2111,6 @@ h3 {
     height: 30px;
   }
 
-  .profile-dock {
-    left: 0.3rem;
-    bottom: 0.8rem;
-    padding: 0.24rem;
-  }
-
-  .profile-dock__photo {
-    width: 44px;
-    height: 44px;
-  }
-
-  .profile-dock__tip {
-    display: none;
-  }
-
   .nav-toggle {
     width: 38px;
     height: 38px;
@@ -2224,7 +2151,7 @@ h3 {
   }
 
   .big-name {
-    display: none;
+    font-size: clamp(5rem, 26vw, 10rem);
   }
 
   .stats {
@@ -2309,95 +2236,6 @@ h3 {
   }
 }
 
-/* ── persistent hero portrait (desktop) ────────────────────── */
-@keyframes auraPulse {
-  50% {
-    opacity: 0.6;
-    transform: scale(1.07);
-  }
-}
-
-@media (min-width: 960px) {
-  :root {
-    --rail: clamp(240px, 24vw, 360px);
-    --rail-edge: max(1.25rem, calc((100vw - 1360px) / 2 + 0.75rem));
-    --photo-w: min(calc(var(--rail) - 2.5rem), 280px);
-  }
-
-  /* reserve the right rail so the fixed portrait never covers content */
-  .shell {
-    padding-right: var(--rail);
-  }
-
-  .hero {
-    grid-template-columns: minmax(0, 1fr) var(--rail);
-    padding-right: var(--pad);
-  }
-
-  .hero-text {
-    max-width: 54rem;
-  }
-
-  .photo-wrap {
-    position: fixed;
-    left: auto;
-    right: var(--rail-edge);
-    top: 50%;
-    width: var(--photo-w);
-    margin: 0;
-    transform: translateY(-50%);
-    z-index: 20;
-  }
-
-  .photo-wrap::before {
-    content: '';
-    position: absolute;
-    inset: -16% -14%;
-    z-index: 0;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(177, 138, 70, 0.16), transparent 68%);
-    animation: auraPulse 7s ease-in-out infinite;
-    pointer-events: none;
-  }
-
-  .ring {
-    inset: -5% -8%;
-  }
-
-  .ring.r2 {
-    inset: 4% -13%;
-  }
-
-  .photo-stamp {
-    top: -2%;
-    right: -4%;
-  }
-
-  .chip.c2 {
-    right: -2%;
-  }
-
-  /* the big wordmark stays pinned at the right, under the portrait */
-  .big-name {
-    position: fixed;
-    left: auto;
-    right: var(--rail-edge);
-    bottom: 1.75rem;
-    top: auto;
-    width: calc(var(--rail) - 0.5rem);
-    overflow: hidden;
-    text-align: center;
-    white-space: nowrap;
-    transform: none;
-    font-size: clamp(2.6rem, 4.6vw, 4.6rem);
-    line-height: 0.8;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(177, 138, 70, 0.42);
-    opacity: 1;
-    z-index: 2;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -2418,7 +2256,8 @@ h3 {
   .hero::before,
   .status-dot,
   .photo-stamp,
-  .photo-wrap::before {
+  .photo-wrap::before,
+  .big-name {
     animation: none;
   }
 

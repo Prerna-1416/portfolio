@@ -120,7 +120,7 @@ function Hero() {
           Scroll to explore
         </a>
       </div>
-      <div className="photo-wrap" ref={photoTilt}>
+      <div className="photo-wrap" ref={photoTilt} data-scroll data-scroll-speed="-1.5">
         <div className="ring" />
         <div className="ring r2" />
         <div className="photo-stamp" aria-hidden="true">
@@ -612,29 +612,6 @@ function Logo({ onClick }: { onClick: (e: MouseEvent<HTMLAnchorElement>) => void
   )
 }
 
-/* ── always-on portrait tab ─────────────────────────────────── */
-function ProfileDock() {
-  return (
-    <a
-      className="profile-dock"
-      href="#top"
-      onClick={(e) => {
-        e.preventDefault()
-        scrollToSection('#top', 0)
-      }}
-      aria-label="Prerna — back to top"
-    >
-      <span className="profile-dock__photo">
-        <img src={PROFILE.photo} alt="Prerna" width={112} height={112} />
-        <i className="profile-dock__status" aria-hidden="true" />
-      </span>
-      <span className="profile-dock__tip" aria-hidden="true">
-        Prerna · Back to top
-      </span>
-    </a>
-  )
-}
-
 /* ── navigation ─────────────────────────────────────────────── */
 function Nav({ active }: { active: string }) {
   const [open, setOpen] = useState(false)
@@ -758,7 +735,6 @@ export default function App() {
         <span ref={progress} />
       </div>
       <Nav active={active} />
-      <ProfileDock />
       <main>
         <Hero />
         <Marquee />
