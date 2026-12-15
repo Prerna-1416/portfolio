@@ -136,6 +136,49 @@ export function usePhotoTilt<T extends HTMLElement>() {
   return ref
 }
 
+/** Pointer-driven 3D tilt + spotlight for project cards (fine pointers only). */
+export function useCardTilt<T extends HTMLElement>() {
+  const ref = useRef<T>(null)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    if (!fine || reducedMotion()) return
+    let frame = 0
+    const move = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect()
+      const x = (e.clientX - r.left) / r.width - 0.5
+      const y = (e.clientY - r.top) / r.height - 0.5
+      if (frame) cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        el.style.setProperty('--tilt-x', `${(-y * 4.5).toFixed(2)}deg`)
+        el.style.setProperty('--tilt-y', `${(x * 6).toFixed(2)}deg`)
+        el.style.setProperty('--glow-x', `${((x + 0.5) * 100).toFixed(1)}%`)
+        el.style.setProperty('--glow-y', `${((y + 0.5) * 100).toFixed(1)}%`)
+      })
+    }
+    const reset = () => {
+      if (frame) cancelAnimationFrame(frame)
+      el.style.removeProperty('--tilt-x')
+      el.style.removeProperty('--tilt-y')
+      el.style.removeProperty('--glow-x')
+      el.style.removeProperty('--glow-y')
+    }
+    el.addEventListener('pointermove', move)
+    el.addEventListener('pointerleave', reset)
+    el.addEventListener('pointercancel', reset)
+    return () => {
+      if (frame) cancelAnimationFrame(frame)
+      el.removeEventListener('pointermove', move)
+      el.removeEventListener('pointerleave', reset)
+      el.removeEventListener('pointercancel', reset)
+    }
+  }, [])
+
+  return ref
+}
+
 /** Writes reading progress (0–1) to a `--progress` custom property. */
 export function useScrollProgress<T extends HTMLElement>() {
   const ref = useRef<T>(null)

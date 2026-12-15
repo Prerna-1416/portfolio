@@ -7,6 +7,7 @@ import {
   scrollToSection,
   setScrollStopped,
   useActiveSection,
+  useCardTilt,
   useCursor,
   useLocomotive,
   usePhotoTilt,
@@ -14,6 +15,7 @@ import {
   useScrollProgress,
 } from './hooks'
 import Preloader from './components/Preloader'
+import SparkleTrail from './components/SparkleTrail'
 import Split from './components/Split'
 
 const Background = lazy(() => import('./three/Background'))
@@ -292,8 +294,9 @@ function ProjectArtwork({ project }: { project: Project }) {
 }
 
 function ProjectCard({ project, index, onOpen }: { project: Project; index: number; onOpen: (p: Project) => void }) {
+  const tilt = useCardTilt<HTMLElement>()
   return (
-    <article className="p-card" style={{ '--accent': project.accent } as CSSProperties}>
+    <article ref={tilt} className="p-card" style={{ '--accent': project.accent } as CSSProperties}>
       <button
         type="button"
         className="p-card__preview"
@@ -311,6 +314,7 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
         ) : (
           <ProjectArtwork project={project} />
         )}
+        <span className="p-card__glare" aria-hidden="true" />
         <span className="p-card__shade" />
         <span className="p-card__topline">
           <span className="p-card__category">{project.category}</span>
@@ -729,6 +733,7 @@ export default function App() {
       <a className="skip-link" href="#projects" onClick={(e) => { e.preventDefault(); scrollToSection('#projects') }}>
         Skip to content
       </a>
+      <SparkleTrail enabled={ready} />
       <div className="cursor-ring" />
       <div className="cursor-dot" />
       <div className="scroll-progress" aria-hidden="true">
